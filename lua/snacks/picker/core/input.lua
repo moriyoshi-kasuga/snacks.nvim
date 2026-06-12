@@ -86,7 +86,9 @@ function M.new(picker)
         input.filter.pattern = pattern
       end
       vim.schedule(function()
-        input.picker:find({ refresh = false })
+        if input.picker then
+          input.picker:find({ refresh = false })
+        end
       end)
     end, { ms = picker.opts.live and 200 or 30 }),
     { buf = true }
